@@ -1,0 +1,337 @@
+import yaml
+import torch
+import numpy as np
+import pandas as pd
+
+from pathlib import Path
+
+from torch.utils.data import DataLoader
+from torch.utils.tensorboard import SummaryWriter
+
+from transformers import (
+    AutoTokenizer,
+    get_linear_schedule_with_warmup
+)
+
+from sklearn.utils.class_weight import (
+    compute_class_weight
+)
+
+from emotion_dataset import (
+    EmotionDataset
+)
+
+from multitask_model import (
+    MultiTaskRoberta
+)
+
+from training.losses import (
+    MultiTaskLoss
+)
+
+from training.evaluate import (
+    evaluate
+)
+
+from training.early_stopping import (
+    EarlyStopping
+)
+
+
+# =====================================================
+# CONFIG
+# =====================================================
+
+with open(
+    "../config.yaml",
+    "r"
+) as f:
+
+    cfg = yaml.safe_load(f)
+
+
+# =====================================================
+# DEVICE
+# =====================================================
+
+device = torch.device(
+    "cuda"
+    if torch.cuda.is_available()
+    else "cpu"
+)
+
+print("Device:", device)
+
+
+# =====================================================
+# TOKENIZER
+# =====================================================
+
+tokenizer = AutoTokenizer.from_pretrained(
+    cfg["model_name"]
+)
+
+
+# =====================================================
+# DATASETS
+# =====================================================
+
+train_dataset = EmotionDataset(
+    "../data/processed/train.csv",
+    tokenizer,
+    cfg["max_length"]
+)
+
+val_dataset = EmotionDataset(
+    "../data/processed/val.csv",
+    tokenizer,
+    cfg["max_length"]
+)
+
+
+train_loader = DataLoader(
+    train_dataset,
+    batch_size=cfg["batch_size"],
+    shuffle=True
+)
+
+val_loader = DataLoader(
+    val_dataset,
+    batch_size=cfg["batch_size"],
+    shuffle=False
+)
+
+
+# =====================================================
+# CLASS WEIGHTS
+# =====================================================
+
+train_df = pd.read_csv(
+    "../data/processed/train.csv"
+)
+
+weights = compute_class_weight(
+    class_weight="balanced",
+    classes=np.unique(
+        train_df["emotion_id"]
+    ),
+    y=train_df["emotion_id"]
+)
+
+weights = torch.tensor(
+    weights,
+    dtype=torch.float
+).to(device)
+
+
+# =====================================================
+# MODEL
+# =====================================================
+
+model = MultiTaskRoberta(
+    model_name=cfg["model_name"],
+    num_appraisals=cfg[
+        "num_appraisals"
+    ],
+    dropout=cfg["dropout"]
+)
+
+model.to(device)
+
+
+# =====================================================
+# LOSS
+# =====================================================
+
+criterion = MultiTaskLoss(
+    class_weights=weights,
+    emotion_weight=cfg[
+        "emotion_loss_weight"
+    ],
+    appraisal_weight=cfg[
+        "appraisal_loss_weight"
+    ]
+)
+
+
+# =====================================================
+# OPTIMIZER
+# =====================================================
+
+optimizer = torch.optim.AdamW(
+    model.parameters(),
+    lr=cfg["learning_rate"],
+    weight_decay=cfg["weight_decay"]
+)
+
+
+# =====================================================
+# SCHEDULER
+# =====================================================
+
+total_steps = (
+    len(train_loader)
+    * cfg["epochs"]
+)
+
+warmup_steps = int(
+    total_steps
+    * cfg["warmup_ratio"]
+)
+
+scheduler = get_linear_schedule_with_warmup(
+    optimizer,
+    num_warmup_steps=warmup_steps,
+    num_training_steps=total_steps
+)
+
+
+# =====================================================
+# TENSORBOARD
+# =====================================================
+
+writer = SummaryWriter(
+    log_dir="logs"
+)
+
+
+# =====================================================
+# EARLY STOPPING
+# =====================================================
+
+Path("checkpoints").mkdir(
+    exist_ok=True
+)
+
+early_stopping = EarlyStopping(
+    patience=cfg["patience"]
+)
+
+# =====================================================
+# TRAIN LOOP
+# =====================================================
+
+global_step = 0
+
+for epoch in range(
+    cfg["epochs"]
+):
+
+    model.train()
+
+    epoch_loss = 0
+
+    for batch in train_loader:
+        print(1)
+        optimizer.zero_grad()
+
+        input_ids = batch[
+            "input_ids"
+        ].to(device)
+
+        attention_mask = batch[
+            "attention_mask"
+        ].to(device)
+
+        emotion_targets = batch[
+            "emotion_label"
+        ].to(device)
+
+        appraisal_targets = batch[
+            "appraisal_labels"
+        ].to(device)
+
+        outputs = model(
+            input_ids=input_ids,
+            attention_mask=attention_mask
+        )
+
+        losses = criterion(
+            outputs["emotion_logits"],
+            emotion_targets,
+            outputs["appraisal_scores"],
+            appraisal_targets
+        )
+
+        loss = losses["loss"]
+
+        loss.backward()
+
+        torch.nn.utils.clip_grad_norm_(
+            model.parameters(),
+            cfg["gradient_clip_norm"]
+        )
+
+        optimizer.step()
+
+        scheduler.step()
+
+        epoch_loss += loss.item()
+
+        writer.add_scalar(
+            "train/loss",
+            loss.item(),
+            global_step
+        )
+
+        global_step += 1
+
+    avg_loss = (
+        epoch_loss
+        / len(train_loader)
+    )
+
+    metrics = evaluate(
+        model,
+        val_loader,
+        device
+    )
+
+    print(
+        f"\nEpoch {epoch+1}"
+    )
+
+    print(
+        f"Loss: {avg_loss:.4f}"
+    )
+
+    print(
+        f"Weighted F1: "
+        f"{metrics['weighted_f1']:.4f}"
+    )
+
+    print(
+        f"MAE: "
+        f"{metrics['mae']:.4f}"
+    )
+
+    writer.add_scalar(
+        "val/weighted_f1",
+        metrics["weighted_f1"],
+        epoch
+    )
+
+    writer.add_scalar(
+        "val/mae",
+        metrics["mae"],
+        epoch
+    )
+
+    early_stopping(
+        metrics["weighted_f1"],
+        model
+    )
+
+    if early_stopping.early_stop:
+
+        print(
+            "\nEarly stopping triggered."
+        )
+
+        break
+
+writer.close()
+
+print(
+    "\nTraining finished."
+)
