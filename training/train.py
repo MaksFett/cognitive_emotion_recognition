@@ -1,3 +1,4 @@
+import time
 import yaml
 import torch
 import numpy as np
@@ -7,6 +8,8 @@ from pathlib import Path
 
 from torch.utils.data import DataLoader
 from torch.utils.tensorboard import SummaryWriter
+
+from tqdm import tqdm
 
 from transformers import (
     AutoTokenizer,
@@ -37,14 +40,16 @@ from training.early_stopping import (
     EarlyStopping
 )
 
+ROOT = Path(__file__).resolve().parent.parent
+
 
 # =====================================================
 # CONFIG
 # =====================================================
 
 with open(
-    "../config.yaml",
-    "r"
+    ROOT / "config.yaml",
+    "r",
 ) as f:
 
     cfg = yaml.safe_load(f)
@@ -77,13 +82,13 @@ tokenizer = AutoTokenizer.from_pretrained(
 # =====================================================
 
 train_dataset = EmotionDataset(
-    "../data/processed/train.csv",
+    ROOT / "data" / "processed" / "train.csv",
     tokenizer,
     cfg["max_length"]
 )
 
 val_dataset = EmotionDataset(
-    "../data/processed/val.csv",
+    ROOT / "data" / "processed" / "val.csv",
     tokenizer,
     cfg["max_length"]
 )
@@ -107,7 +112,7 @@ val_loader = DataLoader(
 # =====================================================
 
 train_df = pd.read_csv(
-    "../data/processed/train.csv"
+    ROOT / "data" / "processed" / "train.csv"
 )
 
 weights = compute_class_weight(
@@ -191,7 +196,7 @@ scheduler = get_linear_schedule_with_warmup(
 # =====================================================
 
 writer = SummaryWriter(
-    log_dir="logs"
+    log_dir=ROOT / "logs"
 )
 
 
@@ -199,7 +204,7 @@ writer = SummaryWriter(
 # EARLY STOPPING
 # =====================================================
 
-Path("checkpoints").mkdir(
+Path(ROOT / "checkpoints").mkdir(
     exist_ok=True
 )
 
@@ -213,6 +218,20 @@ early_stopping = EarlyStopping(
 
 global_step = 0
 
+print(
+    f"\nTrain samples: {len(train_dataset)} | "
+    f"Val samples: {len(val_dataset)}"
+)
+
+print(
+    f"Epochs: {cfg['epochs']} | "
+    f"Batch size: {cfg['batch_size']} | "
+    f"Steps per epoch: {len(train_loader)} | "
+    f"Total steps: {total_steps}"
+)
+
+training_start = time.time()
+
 for epoch in range(
     cfg["epochs"]
 ):
@@ -221,8 +240,19 @@ for epoch in range(
 
     epoch_loss = 0
 
-    for batch in train_loader:
-        print(1)
+    epoch_start = time.time()
+
+    progress_bar = tqdm(
+        train_loader,
+        desc=f"Epoch {epoch+1}/{cfg['epochs']}",
+        unit="batch",
+        dynamic_ncols=True
+    )
+
+    for step, batch in enumerate(
+        progress_bar,
+        start=1
+    ):
         optimizer.zero_grad()
 
         input_ids = batch[
@@ -276,10 +306,22 @@ for epoch in range(
 
         global_step += 1
 
+        progress_bar.set_postfix(
+            loss=f"{loss.item():.4f}",
+            avg_loss=f"{epoch_loss / step:.4f}",
+            emo=f"{losses['emotion_loss'].item():.4f}",
+            appr=f"{losses['appraisal_loss'].item():.4f}",
+            lr=f"{scheduler.get_last_lr()[0]:.2e}"
+        )
+
+    progress_bar.close()
+
     avg_loss = (
         epoch_loss
         / len(train_loader)
     )
+
+    print("Validating...")
 
     metrics = evaluate(
         model,
@@ -287,22 +329,14 @@ for epoch in range(
         device
     )
 
-    print(
-        f"\nEpoch {epoch+1}"
-    )
+    epoch_time = time.time() - epoch_start
 
     print(
-        f"Loss: {avg_loss:.4f}"
-    )
-
-    print(
-        f"Weighted F1: "
-        f"{metrics['weighted_f1']:.4f}"
-    )
-
-    print(
-        f"MAE: "
-        f"{metrics['mae']:.4f}"
+        f"Epoch {epoch+1}/{cfg['epochs']} | "
+        f"time: {epoch_time:.1f}s | "
+        f"train loss: {avg_loss:.4f} | "
+        f"val weighted F1: {metrics['weighted_f1']:.4f} | "
+        f"val MAE: {metrics['mae']:.4f}"
     )
 
     writer.add_scalar(
@@ -322,6 +356,13 @@ for epoch in range(
         model
     )
 
+    if early_stopping.counter == 0:
+
+        print(
+            f"New best model saved "
+            f"(weighted F1: {early_stopping.best_score:.4f})"
+        )
+
     if early_stopping.early_stop:
 
         print(
@@ -332,6 +373,9 @@ for epoch in range(
 
 writer.close()
 
+total_time = time.time() - training_start
+
 print(
-    "\nTraining finished."
+    f"\nTraining finished in {total_time / 60:.1f} min. "
+    f"Best weighted F1: {early_stopping.best_score:.4f}"
 )

@@ -2,7 +2,7 @@
 
 import yaml
 import torch
-
+from pathlib import Path
 from torch.utils.data import DataLoader
 from transformers import AutoTokenizer
 
@@ -10,8 +10,10 @@ from emotion_dataset import EmotionDataset
 from multitask_model import MultiTaskRoberta
 from training.evaluate import evaluate
 
+ROOT = Path(__file__).resolve().parent.parent
 
-with open("../config.yaml") as f:
+
+with open(ROOT / "config.yaml", "r") as f:
     cfg = yaml.safe_load(f)
 
 device = torch.device(
@@ -25,7 +27,7 @@ tokenizer = AutoTokenizer.from_pretrained(
 )
 
 test_dataset = EmotionDataset(
-    "../data/processed/test.csv",
+    ROOT / "data" / "processed" / "test.csv",
     tokenizer,
     cfg["max_length"]
 )
@@ -43,7 +45,7 @@ model = MultiTaskRoberta(
 
 model.load_state_dict(
     torch.load(
-        "../training/checkpoints/best_model.pt",
+        ROOT / "training" / "checkpoints" / "best_model.pt",
         map_location=device
     )
 )
