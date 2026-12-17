@@ -2,12 +2,12 @@
 # MODEL
 # =====================================================
 
-model_name: roberta-base
+model_name: microsoft/deberta-v3-base
 
 num_emotions: 7
 num_appraisals: 6
 
-dropout: 0.1
+dropout: 0.3
 
 max_length: 128
 
@@ -20,7 +20,9 @@ batch_size: 16
 
 epochs: 10
 
-learning_rate: 2.0e-5
+encoder_learning_rate: 1.0e-5
+
+head_learning_rate: 1.0e-4
 
 weight_decay: 0.01
 
@@ -35,7 +37,9 @@ gradient_clip_norm: 1.0
 
 emotion_loss_weight: 1.0
 
-appraisal_loss_weight: 10.0
+appraisal_loss_weight: 0.3
+
+label_smoothing: 0.1
 
 
 # =====================================================
@@ -44,7 +48,7 @@ appraisal_loss_weight: 10.0
 
 patience: 3
 
-early_stopping_metric: weighted_f1
+early_stopping_metric: macro_f1
 
 
 # =====================================================
@@ -66,7 +70,7 @@ test_size: 0.10
 # Меняйте перед каждым циклом обучения, чтобы модель
 # сохранилась отдельно и не затёрла предыдущую.
 
-run_name: baseline
+run_name: small_data
 
 
 # =====================================================

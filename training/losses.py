@@ -7,7 +7,8 @@ class MultiTaskLoss(nn.Module):
         self,
         class_weights=None,
         emotion_weight=1.0,
-        appraisal_weight=0.5
+        appraisal_weight=0.5,
+        label_smoothing=0.0
     ):
         super().__init__()
 
@@ -15,7 +16,8 @@ class MultiTaskLoss(nn.Module):
         self.appraisal_weight = appraisal_weight
 
         self.ce_loss = nn.CrossEntropyLoss(
-            weight=class_weights
+            weight=class_weights,
+            label_smoothing=label_smoothing
         )
 
         self.mse_loss = nn.MSELoss()
