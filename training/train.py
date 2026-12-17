@@ -1,3 +1,4 @@
+import shutil
 import time
 import yaml
 import torch
@@ -195,8 +196,12 @@ scheduler = get_linear_schedule_with_warmup(
 # TENSORBOARD
 # =====================================================
 
+run_name = cfg["run_name"]
+
+log_dir = ROOT / cfg["log_dir"] / run_name
+
 writer = SummaryWriter(
-    log_dir=ROOT / "logs"
+    log_dir=log_dir
 )
 
 
@@ -204,12 +209,25 @@ writer = SummaryWriter(
 # EARLY STOPPING
 # =====================================================
 
-Path(ROOT / "checkpoints").mkdir(
+checkpoint_dir = (
+    ROOT / cfg["checkpoint_dir"] / run_name
+)
+
+checkpoint_dir.mkdir(
+    parents=True,
     exist_ok=True
 )
 
+checkpoint_path = checkpoint_dir / "best_model.pt"
+
+shutil.copy(
+    ROOT / "config.yaml",
+    checkpoint_dir / "config.yaml"
+)
+
 early_stopping = EarlyStopping(
-    patience=cfg["patience"]
+    patience=cfg["patience"],
+    save_path=checkpoint_path
 )
 
 # =====================================================
@@ -224,11 +242,14 @@ print(
 )
 
 print(
+    f"Run: {run_name} | "
     f"Epochs: {cfg['epochs']} | "
     f"Batch size: {cfg['batch_size']} | "
     f"Steps per epoch: {len(train_loader)} | "
     f"Total steps: {total_steps}"
 )
+
+print(f"Checkpoints: {checkpoint_dir}")
 
 training_start = time.time()
 
@@ -359,7 +380,7 @@ for epoch in range(
     if early_stopping.counter == 0:
 
         print(
-            f"New best model saved "
+            f"New best model saved to {checkpoint_path} "
             f"(weighted F1: {early_stopping.best_score:.4f})"
         )
 

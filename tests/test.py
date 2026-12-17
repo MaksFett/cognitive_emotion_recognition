@@ -43,9 +43,24 @@ model = MultiTaskRoberta(
     num_appraisals=cfg["num_appraisals"]
 )
 
+checkpoint_path = (
+    ROOT
+    / cfg["checkpoint_dir"]
+    / cfg["run_name"]
+    / "best_model.pt"
+)
+
+if not checkpoint_path.exists():
+    raise FileNotFoundError(
+        f"Checkpoint not found: {checkpoint_path}. "
+        f"Set run_name in config.yaml to the training cycle you want to test."
+    )
+
+print(f"Loading checkpoint: {checkpoint_path}")
+
 model.load_state_dict(
     torch.load(
-        ROOT / "training" / "checkpoints" / "best_model.pt",
+        checkpoint_path,
         map_location=device
     )
 )
