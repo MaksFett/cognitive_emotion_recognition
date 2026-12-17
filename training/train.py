@@ -156,9 +156,6 @@ criterion = MultiTaskLoss(
     ],
     appraisal_weight=cfg[
         "appraisal_loss_weight"
-    ],
-    label_smoothing=cfg[
-        "label_smoothing"
     ]
 )
 
@@ -167,22 +164,9 @@ criterion = MultiTaskLoss(
 # OPTIMIZER
 # =====================================================
 
-head_params = (
-    list(model.emotion_head.parameters())
-    + list(model.appraisal_head.parameters())
-)
-
 optimizer = torch.optim.AdamW(
-    [
-        {
-            "params": model.encoder.parameters(),
-            "lr": cfg["encoder_learning_rate"],
-        },
-        {
-            "params": head_params,
-            "lr": cfg["head_learning_rate"],
-        },
-    ],
+    model.parameters(),
+    lr=cfg["learning_rate"],
     weight_decay=cfg["weight_decay"]
 )
 
@@ -256,8 +240,6 @@ print(
     f"\nTrain samples: {len(train_dataset)} | "
     f"Val samples: {len(val_dataset)}"
 )
-
-stop_metric = cfg["early_stopping_metric"]
 
 print(
     f"Run: {run_name} | "
@@ -345,15 +327,12 @@ for epoch in range(
 
         global_step += 1
 
-        encoder_lr, head_lr = scheduler.get_last_lr()
-
         progress_bar.set_postfix(
             loss=f"{loss.item():.4f}",
             avg_loss=f"{epoch_loss / step:.4f}",
             emo=f"{losses['emotion_loss'].item():.4f}",
             appr=f"{losses['appraisal_loss'].item():.4f}",
-            lr_enc=f"{encoder_lr:.2e}",
-            lr_head=f"{head_lr:.2e}"
+            lr=f"{scheduler.get_last_lr()[0]:.2e}"
         )
 
     progress_bar.close()
@@ -377,20 +356,13 @@ for epoch in range(
         f"Epoch {epoch+1}/{cfg['epochs']} | "
         f"time: {epoch_time:.1f}s | "
         f"train loss: {avg_loss:.4f} | "
-        f"val accuracy: {metrics['accuracy']:.4f} | "
-        f"val macro F1: {metrics['macro_f1']:.4f} | "
+        f"val weighted F1: {metrics['weighted_f1']:.4f} | "
         f"val MAE: {metrics['mae']:.4f}"
     )
 
     writer.add_scalar(
-        "val/accuracy",
-        metrics["accuracy"],
-        epoch
-    )
-
-    writer.add_scalar(
-        "val/macro_f1",
-        metrics["macro_f1"],
+        "val/weighted_f1",
+        metrics["weighted_f1"],
         epoch
     )
 
@@ -401,7 +373,7 @@ for epoch in range(
     )
 
     early_stopping(
-        metrics[stop_metric],
+        metrics["weighted_f1"],
         model
     )
 
@@ -409,7 +381,7 @@ for epoch in range(
 
         print(
             f"New best model saved to {checkpoint_path} "
-            f"({stop_metric}: {early_stopping.best_score:.4f})"
+            f"(weighted F1: {early_stopping.best_score:.4f})"
         )
 
     if early_stopping.early_stop:
@@ -426,5 +398,5 @@ total_time = time.time() - training_start
 
 print(
     f"\nTraining finished in {total_time / 60:.1f} min. "
-    f"Best {stop_metric}: {early_stopping.best_score:.4f}"
+    f"Best weighted F1: {early_stopping.best_score:.4f}"
 )
