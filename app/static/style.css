@@ -1,0 +1,355 @@
+:root {
+  --ink: #221f1b;
+  --muted: #6d655c;
+  --line: #ddd4c8;
+  --paper: #f3eee6;
+  --card: #fbfaf7;
+  --accent: #1f4d45;
+  --accent-ink: #f6f3ee;
+  --danger: #8d342c;
+  --shadow: 0 10px 30px rgba(48, 36, 22, 0.06);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 400px at 10% -10%, #efe4d2 0%, transparent 55%),
+    var(--paper);
+  font: 16px/1.5 "Segoe UI", "Iowan Old Style", Georgia, sans-serif;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+.page {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 36px 0 48px;
+}
+
+.mast h1 {
+  margin: 0;
+  font-family: Georgia, "Iowan Old Style", Palatino, serif;
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lede, .note, footer {
+  color: var(--muted);
+}
+
+.lede { max-width: 68ch; margin: 12px 0 0; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 22px;
+  margin-top: 28px;
+  align-items: start;
+}
+
+.panel, .card, textarea, select {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.panel {
+  padding: 16px 16px 18px;
+  box-shadow: var(--shadow);
+}
+
+fieldset {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.choice {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 6px 0;
+}
+
+.choice.extra {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+[hidden] { display: none !important; }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.field span, .card h2, .card h3 {
+  font-size: 14px;
+}
+
+.field span {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+output { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.note { margin: -4px 0 12px; font-size: 13px; }
+
+select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 180px;
+  line-height: 1.55;
+  box-shadow: var(--shadow);
+}
+
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.spacer { flex: 1; }
+
+button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.45; cursor: default; }
+
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.ghost { background: transparent; }
+
+.status {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f6e7cf;
+  color: #5c4316;
+}
+
+.status.error {
+  background: #f8e4e0;
+  color: var(--danger);
+}
+
+.card {
+  padding: 16px 18px 18px;
+  margin-top: 12px;
+  box-shadow: var(--shadow);
+}
+
+.card h2, .card h3 { margin: 0 0 8px; }
+
+.meta {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.text-view {
+  margin: 0;
+  font-family: Georgia, "Iowan Old Style", Palatino, serif;
+  font-size: 19px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+button.sent {
+  display: inline;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--bg);
+  box-shadow: inset 0 -1px 0 var(--edge);
+  white-space: pre-wrap;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.sent.uncertain {
+  outline: 1px dashed #5c534a;
+  outline-offset: 2px;
+}
+
+button.sent.selected {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.legend, .mix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li, .mix li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 99px;
+  background: var(--c);
+}
+
+.stack {
+  display: flex;
+  height: 14px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #ece6dc;
+}
+
+.stack span { display: block; height: 100%; background: var(--c); }
+
+.bars { display: grid; gap: 8px; margin: 10px 0 0; }
+
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(108px, 12rem) 1fr auto;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.track {
+  position: relative;
+  height: 10px;
+  border-radius: 99px;
+  background: #ece6dc;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--c, var(--accent));
+}
+
+.tick {
+  position: absolute;
+  top: -3px;
+  width: 1px;
+  height: 16px;
+  background: #8a8178;
+}
+
+.score {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.emotion-name {
+  margin: 0;
+  font-family: Georgia, Palatino, serif;
+  font-size: 32px;
+  letter-spacing: -0.03em;
+}
+
+.prose { margin: 8px 0 0; padding-left: 18px; }
+.prose li { margin: 4px 0; }
+
+.warn {
+  margin: 0 0 10px;
+  color: #6b4e12;
+}
+
+.tip {
+  position: fixed;
+  z-index: 5;
+  width: min(320px, calc(100vw - 24px));
+  padding: 12px 12px 10px;
+  border-radius: 12px;
+  background: #221f1b;
+  color: #f6f1e8;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+}
+
+.tip strong { display: block; font-size: 15px; }
+.tip .sub { color: #d9cfc2; font-size: 12px; margin-bottom: 8px; }
+.tip .bar-row {
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "name score"
+    "track track";
+  align-items: center;
+  font-size: 12px;
+}
+.tip .bar-row > span:first-child { grid-area: name; }
+.tip .track {
+  grid-area: track;
+  background: #3a342c;
+  height: 6px;
+}
+.tip .score { grid-area: score; }
+.tip .score { color: #d9cfc2; }
+
+footer {
+  margin-top: 28px;
+  font-size: 13px;
+}
+
+code {
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 0.92em;
+}
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .mast h1 { font-size: 32px; }
+  .bar-row { grid-template-columns: 1fr; gap: 2px; }
+}

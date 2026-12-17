@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Когнитивный анализ эмоций</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="mast">
+      <p class="eyebrow">Мультизадачная RoBERTa · enISEAR</p>
+      <h1>Когнитивный анализ эмоций</h1>
+      <p class="lede">
+        Модель называет одну из семи эмоций и шесть когнитивных оценок.
+        Текст можно оценить целиком или раскрасить по предложениям.
+        Обучающие тексты английские, поэтому и разбирать лучше английский.
+      </p>
+    </header>
+
+    <div class="layout">
+      <form id="options" class="panel">
+        <fieldset>
+          <legend>К чему применить модель</legend>
+          <label class="choice">
+            <input type="radio" name="mode" value="sentences" checked>
+            <span>К каждому предложению</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="mode" value="document">
+            <span>Ко всему тексту</span>
+          </label>
+          <label class="choice extra" id="whole-option">
+            <input type="checkbox" id="include-document">
+            <span>Дополнительно оценить текст целиком</span>
+          </label>
+        </fieldset>
+
+        <label class="field">
+          <span>Чекпоинт</span>
+          <select id="checkpoint"></select>
+        </label>
+        <p id="checkpoint-note" class="note"></p>
+
+        <label class="field">
+          <span>Порог неуверенности <output id="uncertainty-out">0.45</output></span>
+          <input id="uncertainty" type="range" min="0" max="1" step="0.05" value="0.45">
+        </label>
+        <p class="note">Ниже этого значения предложение помечается пунктиром.</p>
+
+        <label class="field">
+          <span>Высокая оценка <output id="high-out">0.70</output></span>
+          <input id="high" type="range" min="0.05" max="0.95" step="0.05" value="0.70">
+        </label>
+        <label class="field">
+          <span>Низкая оценка <output id="low-out">0.30</output></span>
+          <input id="low" type="range" min="0.05" max="0.95" step="0.05" value="0.30">
+        </label>
+        <p class="note">За этими порогами оценка попадает в словесное объяснение. На шкале они отмечены засечками.</p>
+
+        <label class="field">
+          <span>Ведущих оценок в объяснении</span>
+          <select id="top-k">
+            <option>1</option>
+            <option>2</option>
+            <option selected>3</option>
+            <option>4</option>
+            <option>5</option>
+            <option>6</option>
+          </select>
+        </label>
+
+        <label class="choice">
+          <input type="checkbox" id="show-probs" checked>
+          <span>Показывать вероятности всех эмоций</span>
+        </label>
+      </form>
+
+      <main>
+        <label class="field grow">
+          <span>Текст</span>
+          <textarea id="text" rows="9" placeholder="Вставьте английский текст. Предложения разделяются точкой, вопросом, восклицанием или новой строкой."></textarea>
+        </label>
+
+        <div class="actions">
+          <button type="button" id="analyze" class="primary">Разобрать</button>
+          <button type="button" id="example" class="ghost">Пример</button>
+          <span class="spacer"></span>
+          <button type="button" id="save-md" class="ghost" disabled>Скачать Markdown</button>
+          <button type="button" id="save-json" class="ghost" disabled>Скачать JSON</button>
+        </div>
+
+        <p id="status" class="status" hidden></p>
+        <div id="output"></div>
+      </main>
+    </div>
+
+    <footer>
+      Страница открыта только на этом компьютере. Текст никуда не отправляется.
+      Запуск из папки проекта: <code>python -m app</code>
+    </footer>
+  </div>
+
+  <div id="tip" class="tip" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
