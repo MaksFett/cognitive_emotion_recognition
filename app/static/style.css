@@ -184,7 +184,9 @@ button:disabled { opacity: 0.45; cursor: default; }
   box-shadow: var(--shadow);
 }
 
-.card h2, .card h3 { margin: 0 0 8px; }
+.card h2 { margin: 0 0 8px; }
+
+.card h3 { margin: 20px 0 8px; }
 
 .meta {
   margin: 0 0 12px;
