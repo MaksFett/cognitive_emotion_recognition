@@ -1,0 +1,8 @@
+,Anger,Disgust,Fear,Guilt,Joy,Sadness,Shame
+Anger,6,2,1,1,1,0,3
+Disgust,0,10,1,0,2,1,0
+Fear,0,3,10,0,0,0,1
+Guilt,0,0,0,9,1,1,4
+Joy,0,0,0,0,14,0,0
+Sadness,0,0,0,1,0,13,0
+Shame,1,0,0,3,0,1,10
