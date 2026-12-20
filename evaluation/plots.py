@@ -59,15 +59,15 @@ def plot_confusion_matrix(
     )
 
     plt.xlabel(
-        "Predicted emotion"
+        "Предсказанная эмоция"
     )
 
     plt.ylabel(
-        "True emotion"
+        "Истинная эмоция"
     )
 
     plt.title(
-        "Emotion Classification Confusion Matrix"
+        "Матрица ошибок классификации эмоций"
     )
 
     plt.tight_layout()
@@ -160,15 +160,15 @@ def plot_appraisal_mae(
     )
 
     plt.xlabel(
-        "Appraisal factor"
+        "Когнитивная оценка"
     )
 
     plt.ylabel(
-        "Mean Absolute Error"
+        "Средняя абсолютная ошибка"
     )
 
     plt.title(
-        "MAE by Appraisal Factor"
+        "MAE по когнитивным оценкам"
     )
 
     plt.xticks(
@@ -241,15 +241,15 @@ def plot_appraisal_predictions(
         )
 
         plt.xlabel(
-            "True value"
+            "Истинное значение"
         )
 
         plt.ylabel(
-            "Predicted value"
+            "Предсказанное значение"
         )
 
         plt.title(
-            f"True vs Predicted: {name}"
+            f"Истинные и предсказанные значения: {name}"
         )
 
         plt.tight_layout()

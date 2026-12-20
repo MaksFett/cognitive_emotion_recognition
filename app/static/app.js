@@ -218,8 +218,8 @@ function render() {
       <p class="text-view">${renderText(result)}</p>
       ${legend}
     </article>
-    ${summary}
     ${segmentCard(selected, detailTitle)}
+    ${summary}
     ${documentCard}
   `;
 }
