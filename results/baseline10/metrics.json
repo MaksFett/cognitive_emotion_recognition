@@ -1,0 +1,1252 @@
+{
+  "checkpoint": "baseline10",
+  "generated_at": "2026-12-19T15:14:43+03:00",
+  "device": "cpu",
+  "config": {
+    "model_name": "roberta-base",
+    "emotion_loss_weight": 1.0,
+    "appraisal_loss_weight": 10.0,
+    "max_length": 128,
+    "run_name": "baseline10"
+  },
+  "history": {},
+  "splits": {
+    "val": {
+      "n_samples": 100,
+      "classification": {
+        "n_samples": 100,
+        "accuracy": 0.7,
+        "balanced_accuracy": 0.7027210884353741,
+        "precision_macro": 0.6970410541839113,
+        "recall_macro": 0.7027210884353741,
+        "f1_macro": 0.6965132295181556,
+        "precision_weighted": 0.6963729603729604,
+        "recall_weighted": 0.7,
+        "f1_weighted": 0.6947368110816385,
+        "cohen_kappa": 0.6501049685094471,
+        "matthews_corrcoef": 0.6510925219204001,
+        "log_loss": 0.9175223708152771,
+        "roc_auc_macro": 0.9344151614134024,
+        "roc_auc_weighted": 0.9340013679890561,
+        "ece": 0.09168861269950863,
+        "mean_confidence": 0.7661718726158142,
+        "mean_confidence_correct": 0.7991665601730347,
+        "mean_confidence_incorrect": 0.6891840696334839,
+        "per_class": [
+          {
+            "emotion": "Anger",
+            "precision": 0.46153846153846156,
+            "recall": 0.42857142857142855,
+            "f1": 0.4444444444444444,
+            "support": 14
+          },
+          {
+            "emotion": "Disgust",
+            "precision": 0.625,
+            "recall": 0.7142857142857143,
+            "f1": 0.6666666666666666,
+            "support": 14
+          },
+          {
+            "emotion": "Fear",
+            "precision": 0.7333333333333333,
+            "recall": 0.7857142857142857,
+            "f1": 0.7586206896551724,
+            "support": 14
+          },
+          {
+            "emotion": "Guilt",
+            "precision": 0.7272727272727273,
+            "recall": 0.5333333333333333,
+            "f1": 0.6153846153846154,
+            "support": 15
+          },
+          {
+            "emotion": "Joy",
+            "precision": 0.875,
+            "recall": 1.0,
+            "f1": 0.9333333333333333,
+            "support": 14
+          },
+          {
+            "emotion": "Sadness",
+            "precision": 0.8571428571428571,
+            "recall": 0.8571428571428571,
+            "f1": 0.8571428571428571,
+            "support": 14
+          },
+          {
+            "emotion": "Shame",
+            "precision": 0.6,
+            "recall": 0.6,
+            "f1": 0.6,
+            "support": 15
+          }
+        ],
+        "classification_report": {
+          "Anger": {
+            "precision": 0.46153846153846156,
+            "recall": 0.42857142857142855,
+            "f1-score": 0.4444444444444444,
+            "support": 14.0
+          },
+          "Disgust": {
+            "precision": 0.625,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.6666666666666666,
+            "support": 14.0
+          },
+          "Fear": {
+            "precision": 0.7333333333333333,
+            "recall": 0.7857142857142857,
+            "f1-score": 0.7586206896551724,
+            "support": 14.0
+          },
+          "Guilt": {
+            "precision": 0.7272727272727273,
+            "recall": 0.5333333333333333,
+            "f1-score": 0.6153846153846154,
+            "support": 15.0
+          },
+          "Joy": {
+            "precision": 0.875,
+            "recall": 1.0,
+            "f1-score": 0.9333333333333333,
+            "support": 14.0
+          },
+          "Sadness": {
+            "precision": 0.8571428571428571,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.8571428571428571,
+            "support": 14.0
+          },
+          "Shame": {
+            "precision": 0.6,
+            "recall": 0.6,
+            "f1-score": 0.6,
+            "support": 15.0
+          },
+          "accuracy": 0.7,
+          "macro avg": {
+            "precision": 0.6970410541839113,
+            "recall": 0.7027210884353741,
+            "f1-score": 0.6965132295181556,
+            "support": 100.0
+          },
+          "weighted avg": {
+            "precision": 0.6963729603729604,
+            "recall": 0.7,
+            "f1-score": 0.6947368110816385,
+            "support": 100.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            6,
+            3,
+            3,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            2,
+            10,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            3,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            8,
+            1,
+            1,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            14,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            12,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            2,
+            0,
+            0,
+            9
+          ]
+        ],
+        "confusion_matrix_normalized": [
+          [
+            0.42857142857142855,
+            0.21428571428571427,
+            0.21428571428571427,
+            0.0,
+            0.07142857142857142,
+            0.0,
+            0.07142857142857142
+          ],
+          [
+            0.14285714285714285,
+            0.7142857142857143,
+            0.0,
+            0.0,
+            0.0,
+            0.07142857142857142,
+            0.07142857142857142
+          ],
+          [
+            0.0,
+            0.21428571428571427,
+            0.7857142857142857,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.06666666666666667,
+            0.0,
+            0.0,
+            0.5333333333333333,
+            0.06666666666666667,
+            0.06666666666666667,
+            0.26666666666666666
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.07142857142857142,
+            0.07142857142857142,
+            0.0,
+            0.8571428571428571,
+            0.0
+          ],
+          [
+            0.26666666666666666,
+            0.0,
+            0.0,
+            0.13333333333333333,
+            0.0,
+            0.0,
+            0.6
+          ]
+        ],
+        "calibration_bins": [
+          {
+            "bin_left": 0.0,
+            "bin_right": 0.1,
+            "count": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "bin_left": 0.1,
+            "bin_right": 0.2,
+            "count": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "bin_left": 0.2,
+            "bin_right": 0.30000000000000004,
+            "count": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "bin_left": 0.30000000000000004,
+            "bin_right": 0.4,
+            "count": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "bin_left": 0.4,
+            "bin_right": 0.5,
+            "count": 7,
+            "accuracy": 0.5714285714285714,
+            "confidence": 0.4597039222717285
+          },
+          {
+            "bin_left": 0.5,
+            "bin_right": 0.6000000000000001,
+            "count": 12,
+            "accuracy": 0.5,
+            "confidence": 0.5350427627563477
+          },
+          {
+            "bin_left": 0.6000000000000001,
+            "bin_right": 0.7000000000000001,
+            "count": 15,
+            "accuracy": 0.6666666666666666,
+            "confidence": 0.6375099420547485
+          },
+          {
+            "bin_left": 0.7000000000000001,
+            "bin_right": 0.8,
+            "count": 13,
+            "accuracy": 0.46153846153846156,
+            "confidence": 0.7501399517059326
+          },
+          {
+            "bin_left": 0.8,
+            "bin_right": 0.9,
+            "count": 24,
+            "accuracy": 0.7083333333333334,
+            "confidence": 0.8633620142936707
+          },
+          {
+            "bin_left": 0.9,
+            "bin_right": 1.0,
+            "count": 29,
+            "accuracy": 0.9310344827586207,
+            "confidence": 0.9290890693664551
+          }
+        ]
+      },
+      "appraisal": {
+        "mae": 0.14013991183290878,
+        "rmse": 0.21599060649995225,
+        "mse": 0.04665194209621721,
+        "r2": 0.5640874586834013,
+        "pearson_r": 0.751840463694179,
+        "spearman_rho": 0.6851625662760027,
+        "per_dimension": [
+          {
+            "appraisal": "Attention",
+            "mae": 0.17005521580576896,
+            "rmse": 0.2547521894821895,
+            "mse": 0.06489867804596937,
+            "r2": 0.3591054879405189,
+            "bias": -0.03015387549996376,
+            "pearson_r": 0.6105756084109145,
+            "pearson_p": 1.5320075421539072e-11,
+            "spearman_rho": 0.6531316884122415,
+            "spearman_p": 1.7770215413935802e-13
+          },
+          {
+            "appraisal": "Certainty",
+            "mae": 0.15444837138056755,
+            "rmse": 0.2280778092374904,
+            "mse": 0.05201948706657307,
+            "r2": 0.4917756973760632,
+            "bias": -0.0049001996219158175,
+            "pearson_r": 0.7016895583270241,
+            "pearson_p": 4.2324786898950627e-16,
+            "spearman_rho": 0.7550573353591141,
+            "spearman_p": 1.1440744486579825e-19
+          },
+          {
+            "appraisal": "Effort",
+            "mae": 0.14407893873751162,
+            "rmse": 0.20323934792892032,
+            "mse": 0.04130623254657273,
+            "r2": 0.6222708718602352,
+            "bias": 0.0029800742119550703,
+            "pearson_r": 0.7891797438352373,
+            "pearson_p": 1.808006286768958e-22,
+            "spearman_rho": 0.8227834477814029,
+            "spearman_p": 8.721948480437217e-26
+          },
+          {
+            "appraisal": "Pleasantness",
+            "mae": 0.08676113583147525,
+            "rmse": 0.1370356935656512,
+            "mse": 0.01877878131101906,
+            "r2": 0.8191782363572792,
+            "bias": 0.04058101050555706,
+            "pearson_r": 0.9150649041166924,
+            "pearson_p": 1.9732896846054074e-40,
+            "spearman_rho": 0.6186835843227738,
+            "spearman_p": 6.901282928543205e-12
+          },
+          {
+            "appraisal": "Responsibility/Control",
+            "mae": 0.15829244397580625,
+            "rmse": 0.26054321163729105,
+            "mse": 0.06788276513027423,
+            "r2": 0.49463020013459724,
+            "bias": -0.056390504166483876,
+            "pearson_r": 0.720474467217343,
+            "pearson_p": 2.9179661966649675e-17,
+            "spearman_rho": 0.674361721678088,
+            "spearman_p": 1.458531427881813e-14
+          },
+          {
+            "appraisal": "Situational Control",
+            "mae": 0.1272033652663231,
+            "rmse": 0.18715156552082282,
+            "mse": 0.03502570847689484,
+            "r2": 0.5975642584317143,
+            "bias": 0.010122897326946259,
+            "pearson_r": 0.7740585002578625,
+            "pearson_p": 3.620922788465852e-21,
+            "spearman_rho": 0.5869576201023963,
+            "spearman_p": 1.380828866822186e-10
+          }
+        ]
+      },
+      "profiles": {
+        "profiles": [
+          {
+            "emotion": "Anger",
+            "n_true": 14,
+            "n_pred": 13,
+            "gold_profile": {
+              "Attention": 0.9729729890823364,
+              "Certainty": 0.8571428656578064,
+              "Effort": 0.8958333134651184,
+              "Pleasantness": 0.008583690971136093,
+              "Responsibility/Control": 0.0,
+              "Situational Control": 0.0
+            },
+            "predicted_profile": {
+              "Attention": 0.7394517476742084,
+              "Certainty": 0.7649910083183875,
+              "Effort": 0.7335436573395362,
+              "Pleasantness": 0.1019713870034768,
+              "Responsibility/Control": 0.21536198086463487,
+              "Situational Control": 0.24335282467878783
+            },
+            "profile_mae": 0.17334420940814876
+          },
+          {
+            "emotion": "Disgust",
+            "n_true": 14,
+            "n_pred": 16,
+            "gold_profile": {
+              "Attention": 0.0,
+              "Certainty": 0.9411764740943909,
+              "Effort": 0.40625,
+              "Pleasantness": 0.21030043065547943,
+              "Responsibility/Control": 0.19555555284023285,
+              "Situational Control": 0.3649289011955261
+            },
+            "predicted_profile": {
+              "Attention": 0.23663744237273932,
+              "Certainty": 0.8568085134029388,
+              "Effort": 0.5229479745030403,
+              "Pleasantness": 0.20463705249130726,
+              "Responsibility/Control": 0.17255997564643621,
+              "Situational Control": 0.3025793628767133
+            },
+            "profile_mae": 0.08811864520733555
+          },
+          {
+            "emotion": "Fear",
+            "n_true": 14,
+            "n_pred": 15,
+            "gold_profile": {
+              "Attention": 0.8918918967247009,
+              "Certainty": 0.0,
+              "Effort": 1.0,
+              "Pleasantness": 0.18454936146736145,
+              "Responsibility/Control": 0.3422222137451172,
+              "Situational Control": 0.7345971465110779
+            },
+            "predicted_profile": {
+              "Attention": 0.832409405708313,
+              "Certainty": 0.21316966712474822,
+              "Effort": 0.8358136852582295,
+              "Pleasantness": 0.1536064306894938,
+              "Responsibility/Control": 0.2587890098492304,
+              "Situational Control": 0.6752593477567037
+            },
+            "profile_mae": 0.10175873438517254
+          },
+          {
+            "emotion": "Guilt",
+            "n_true": 15,
+            "n_pred": 11,
+            "gold_profile": {
+              "Attention": 0.5405405163764954,
+              "Certainty": 0.7394958138465881,
+              "Effort": 0.34375,
+              "Pleasantness": 0.11587982624769211,
+              "Responsibility/Control": 1.0,
+              "Situational Control": 0.31753554940223694
+            },
+            "predicted_profile": {
+              "Attention": 0.5939836556261237,
+              "Certainty": 0.6431879238648848,
+              "Effort": 0.3499049110846086,
+              "Pleasantness": 0.13905617662451483,
+              "Responsibility/Control": 0.8925680030475963,
+              "Situational Control": 0.38580564206296747
+            },
+            "profile_mae": 0.059130730050982856
+          },
+          {
+            "emotion": "Joy",
+            "n_true": 14,
+            "n_pred": 16,
+            "gold_profile": {
+              "Attention": 1.0,
+              "Certainty": 1.0,
+              "Effort": 0.0,
+              "Pleasantness": 1.0,
+              "Responsibility/Control": 0.4577777683734894,
+              "Situational Control": 0.35545024275779724
+            },
+            "predicted_profile": {
+              "Attention": 0.8925022967159748,
+              "Certainty": 0.8934573344886303,
+              "Effort": 0.10808864096179605,
+              "Pleasantness": 0.8953464329242706,
+              "Responsibility/Control": 0.41782703436911106,
+              "Situational Control": 0.36807736568152905
+            },
+            "profile_mae": 0.0798934056268384
+          },
+          {
+            "emotion": "Sadness",
+            "n_true": 14,
+            "n_pred": 14,
+            "gold_profile": {
+              "Attention": 0.6756756901741028,
+              "Certainty": 0.6134454011917114,
+              "Effort": 0.1979166716337204,
+              "Pleasantness": 0.0,
+              "Responsibility/Control": 0.25777778029441833,
+              "Situational Control": 1.0
+            },
+            "predicted_profile": {
+              "Attention": 0.6636178536074502,
+              "Certainty": 0.612565164055143,
+              "Effort": 0.2585956017885889,
+              "Pleasantness": 0.11767642732177462,
+              "Responsibility/Control": 0.26068215072155,
+              "Situational Control": 0.8817647525242397
+            },
+            "profile_mae": 0.052072174847126014
+          },
+          {
+            "emotion": "Shame",
+            "n_true": 15,
+            "n_pred": 15,
+            "gold_profile": {
+              "Attention": 0.7657657861709595,
+              "Certainty": 0.43697479367256165,
+              "Effort": 0.4166666567325592,
+              "Pleasantness": 0.06008583679795265,
+              "Responsibility/Control": 1.0,
+              "Situational Control": 0.4218009412288666
+            },
+            "predicted_profile": {
+              "Attention": 0.677137017250061,
+              "Certainty": 0.5416056255499522,
+              "Effort": 0.47100706299146017,
+              "Pleasantness": 0.1292737717429797,
+              "Responsibility/Control": 0.8208056529362996,
+              "Situational Control": 0.39069679776827493
+            },
+            "profile_mae": 0.08784773875441816
+          }
+        ],
+        "appraisal_mae_when_emotion_correct": 0.08862672335512581,
+        "appraisal_mae_when_emotion_incorrect": 0.2603373516144024
+      },
+      "bootstrap": {
+        "n_bootstrap": 1000,
+        "alpha": 0.05,
+        "intervals": {
+          "accuracy": {
+            "mean": 0.7013499999999999,
+            "low": 0.62,
+            "high": 0.79
+          },
+          "f1_macro": {
+            "mean": 0.6903290713250871,
+            "low": 0.6049082440282263,
+            "high": 0.771229702199837
+          },
+          "f1_weighted": {
+            "mean": 0.6961566308515463,
+            "low": 0.6121594603957357,
+            "high": 0.7844719376312048
+          },
+          "mae": {
+            "mean": 0.140002351490284,
+            "low": 0.12179633256529147,
+            "high": 0.15851884659255544
+          },
+          "pearson_r": {
+            "mean": 0.7516882946214157,
+            "low": 0.6749602869218004,
+            "high": 0.8256567082698089
+          }
+        }
+      }
+    },
+    "test": {
+      "n_samples": 101,
+      "classification": {
+        "n_samples": 101,
+        "accuracy": 0.7623762376237624,
+        "balanced_accuracy": 0.7585034013605442,
+        "precision_macro": 0.7585460174745889,
+        "recall_macro": 0.7585034013605442,
+        "f1_macro": 0.7549904132392611,
+        "precision_weighted": 0.7615872164139491,
+        "recall_weighted": 0.7623762376237624,
+        "f1_weighted": 0.7584339017619119,
+        "cohen_kappa": 0.7226544622425629,
+        "matthews_corrcoef": 0.723815106292941,
+        "log_loss": 0.7209498286247253,
+        "roc_auc_macro": 0.9569650153565836,
+        "roc_auc_weighted": 0.9574066869397446,
+        "ece": 0.08068326027086466,
+        "mean_confidence": 0.7626592516899109,
+        "mean_confidence_correct": 0.8008836507797241,
+        "mean_confidence_incorrect": 0.6400232911109924,
+        "per_class": [
+          {
+            "emotion": "Anger",
+            "precision": 0.7692307692307693,
+            "recall": 0.7142857142857143,
+            "f1": 0.7407407407407407,
+            "support": 14
+          },
+          {
+            "emotion": "Disgust",
+            "precision": 0.75,
+            "recall": 0.8571428571428571,
+            "f1": 0.8,
+            "support": 14
+          },
+          {
+            "emotion": "Fear",
+            "precision": 0.7222222222222222,
+            "recall": 0.8666666666666667,
+            "f1": 0.7878787878787878,
+            "support": 15
+          },
+          {
+            "emotion": "Guilt",
+            "precision": 0.5714285714285714,
+            "recall": 0.5714285714285714,
+            "f1": 0.5714285714285714,
+            "support": 14
+          },
+          {
+            "emotion": "Joy",
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1": 0.967741935483871,
+            "support": 15
+          },
+          {
+            "emotion": "Sadness",
+            "precision": 0.9230769230769231,
+            "recall": 0.8,
+            "f1": 0.8571428571428571,
+            "support": 15
+          },
+          {
+            "emotion": "Shame",
+            "precision": 0.6363636363636364,
+            "recall": 0.5,
+            "f1": 0.56,
+            "support": 14
+          }
+        ],
+        "classification_report": {
+          "Anger": {
+            "precision": 0.7692307692307693,
+            "recall": 0.7142857142857143,
+            "f1-score": 0.7407407407407407,
+            "support": 14.0
+          },
+          "Disgust": {
+            "precision": 0.75,
+            "recall": 0.8571428571428571,
+            "f1-score": 0.8,
+            "support": 14.0
+          },
+          "Fear": {
+            "precision": 0.7222222222222222,
+            "recall": 0.8666666666666667,
+            "f1-score": 0.7878787878787878,
+            "support": 15.0
+          },
+          "Guilt": {
+            "precision": 0.5714285714285714,
+            "recall": 0.5714285714285714,
+            "f1-score": 0.5714285714285714,
+            "support": 14.0
+          },
+          "Joy": {
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1-score": 0.967741935483871,
+            "support": 15.0
+          },
+          "Sadness": {
+            "precision": 0.9230769230769231,
+            "recall": 0.8,
+            "f1-score": 0.8571428571428571,
+            "support": 15.0
+          },
+          "Shame": {
+            "precision": 0.6363636363636364,
+            "recall": 0.5,
+            "f1-score": 0.56,
+            "support": 14.0
+          },
+          "accuracy": 0.7623762376237624,
+          "macro avg": {
+            "precision": 0.7585460174745889,
+            "recall": 0.7585034013605442,
+            "f1-score": 0.7549904132392611,
+            "support": 101.0
+          },
+          "weighted avg": {
+            "precision": 0.7615872164139491,
+            "recall": 0.7623762376237624,
+            "f1-score": 0.7584339017619119,
+            "support": 101.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            10,
+            3,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            13,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            8,
+            1,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            0,
+            12,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            0,
+            0,
+            7
+          ]
+        ],
+        "confusion_matrix_normalized": [
+          [
+            0.7142857142857143,
+            0.21428571428571427,
+            0.07142857142857142,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.14285714285714285,
+            0.8571428571428571,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.8666666666666667,
+            0.0,
+            0.0,
+            0.06666666666666667,
+            0.06666666666666667
+          ],
+          [
+            0.07142857142857142,
+            0.0,
+            0.07142857142857142,
+            0.5714285714285714,
+            0.07142857142857142,
+            0.0,
+            0.21428571428571427
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.06666666666666667,
+            0.0,
+            0.13333333333333333,
+            0.0,
+            0.8,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.21428571428571427,
+            0.2857142857142857,
+            0.0,
+            0.0,
+            0.5
+          ]
+        ],
+        "calibration_bins": [
+          {
+            "bin_left": 0.0,
+            "bin_right": 0.1,
+            "count": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "bin_left": 0.1,
+            "bin_right": 0.2,
+            "count": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "bin_left": 0.2,
+            "bin_right": 0.30000000000000004,
+            "count": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "bin_left": 0.30000000000000004,
+            "bin_right": 0.4,
+            "count": 0,
+            "accuracy": null,
+            "confidence": null
+          },
+          {
+            "bin_left": 0.4,
+            "bin_right": 0.5,
+            "count": 9,
+            "accuracy": 0.4444444444444444,
+            "confidence": 0.4730890989303589
+          },
+          {
+            "bin_left": 0.5,
+            "bin_right": 0.6000000000000001,
+            "count": 17,
+            "accuracy": 0.5882352941176471,
+            "confidence": 0.5388360619544983
+          },
+          {
+            "bin_left": 0.6000000000000001,
+            "bin_right": 0.7000000000000001,
+            "count": 9,
+            "accuracy": 0.7777777777777778,
+            "confidence": 0.6512216329574585
+          },
+          {
+            "bin_left": 0.7000000000000001,
+            "bin_right": 0.8,
+            "count": 12,
+            "accuracy": 0.5833333333333334,
+            "confidence": 0.7337594032287598
+          },
+          {
+            "bin_left": 0.8,
+            "bin_right": 0.9,
+            "count": 23,
+            "accuracy": 0.782608695652174,
+            "confidence": 0.8706908226013184
+          },
+          {
+            "bin_left": 0.9,
+            "bin_right": 1.0,
+            "count": 31,
+            "accuracy": 1.0,
+            "confidence": 0.9328576326370239
+          }
+        ]
+      },
+      "appraisal": {
+        "mae": 0.12183064313316504,
+        "rmse": 0.1794733703409331,
+        "mse": 0.03221069066153373,
+        "r2": 0.6980161879671177,
+        "pearson_r": 0.8402180817218325,
+        "spearman_rho": 0.773291486331548,
+        "per_dimension": [
+          {
+            "appraisal": "Attention",
+            "mae": 0.1542374589065514,
+            "rmse": 0.22226819583051224,
+            "mse": 0.04940315087775094,
+            "r2": 0.5122555303695374,
+            "bias": -0.03435784047192866,
+            "pearson_r": 0.7240673659007562,
+            "pearson_p": 1.1711525094362822e-17,
+            "spearman_rho": 0.6731454263198061,
+            "spearman_p": 1.245487869083767e-14
+          },
+          {
+            "appraisal": "Certainty",
+            "mae": 0.12123877510871037,
+            "rmse": 0.15346185121625736,
+            "mse": 0.02355053977872071,
+            "r2": 0.7783176706967575,
+            "bias": -0.012159252594603171,
+            "pearson_r": 0.8864732802563183,
+            "pearson_p": 6.702840668795842e-35,
+            "spearman_rho": 0.8679189182660064,
+            "spearman_p": 7.533240832009085e-32
+          },
+          {
+            "appraisal": "Effort",
+            "mae": 0.1379512288045175,
+            "rmse": 0.17866558714492753,
+            "mse": 0.03192139202984169,
+            "r2": 0.7194541609686117,
+            "bias": 0.0225735930080461,
+            "pearson_r": 0.8554936002640263,
+            "pearson_p": 4.703284056155264e-30,
+            "spearman_rho": 0.8648708013829812,
+            "spearman_p": 2.1569301010371713e-31
+          },
+          {
+            "appraisal": "Pleasantness",
+            "mae": 0.08249775681755331,
+            "rmse": 0.11773950511985808,
+            "mse": 0.013862591065869085,
+            "r2": 0.8726727789796564,
+            "bias": 0.03976575587645616,
+            "pearson_r": 0.9471511861811434,
+            "pearson_p": 1.1006342285366261e-50,
+            "spearman_rho": 0.6550921008427383,
+            "spearman_p": 1.0694972526407205e-13
+          },
+          {
+            "appraisal": "Responsibility/Control",
+            "mae": 0.11944623188217088,
+            "rmse": 0.20205122451775231,
+            "mse": 0.04082469732912315,
+            "r2": 0.6810467175732786,
+            "bias": -0.04299753845328152,
+            "pearson_r": 0.8372260580842977,
+            "pearson_p": 1.0662700341494223e-27,
+            "spearman_rho": 0.8732826822053592,
+            "spearman_p": 1.1086316981566573e-32
+          },
+          {
+            "appraisal": "Situational Control",
+            "mae": 0.1156124072794867,
+            "rmse": 0.18358042621122989,
+            "mse": 0.03370177288789682,
+            "r2": 0.6243502692148649,
+            "bias": -0.004655340667998437,
+            "pearson_r": 0.7908969996444535,
+            "pearson_p": 7.712515762568426e-23,
+            "spearman_rho": 0.7054389889723965,
+            "spearman_p": 1.779891946350664e-16
+          }
+        ]
+      },
+      "profiles": {
+        "profiles": [
+          {
+            "emotion": "Anger",
+            "n_true": 14,
+            "n_pred": 13,
+            "gold_profile": {
+              "Attention": 0.9729729890823364,
+              "Certainty": 0.8571428656578064,
+              "Effort": 0.8958333134651184,
+              "Pleasantness": 0.008583690971136093,
+              "Responsibility/Control": 0.0,
+              "Situational Control": 0.0
+            },
+            "predicted_profile": {
+              "Attention": 0.6702392422235929,
+              "Certainty": 0.8359662294387817,
+              "Effort": 0.7624602271960332,
+              "Pleasantness": 0.1229711203620984,
+              "Responsibility/Control": 0.131466710796723,
+              "Situational Control": 0.18209517689851615
+            },
+            "profile_mae": 0.14753879773884246
+          },
+          {
+            "emotion": "Disgust",
+            "n_true": 14,
+            "n_pred": 16,
+            "gold_profile": {
+              "Attention": 0.0,
+              "Certainty": 0.9411764740943909,
+              "Effort": 0.40625,
+              "Pleasantness": 0.21030043065547943,
+              "Responsibility/Control": 0.19555555284023285,
+              "Situational Control": 0.3649289011955261
+            },
+            "predicted_profile": {
+              "Attention": 0.21633894555270672,
+              "Certainty": 0.8735930770635605,
+              "Effort": 0.4828257914632559,
+              "Pleasantness": 0.21481387596577406,
+              "Responsibility/Control": 0.19492804072797298,
+              "Situational Control": 0.297016984783113
+            },
+            "profile_mae": 0.07225850131362677
+          },
+          {
+            "emotion": "Fear",
+            "n_true": 15,
+            "n_pred": 18,
+            "gold_profile": {
+              "Attention": 0.8918918967247009,
+              "Certainty": 0.0,
+              "Effort": 1.0,
+              "Pleasantness": 0.18454936146736145,
+              "Responsibility/Control": 0.3422222137451172,
+              "Situational Control": 0.7345971465110779
+            },
+            "predicted_profile": {
+              "Attention": 0.8457053071922727,
+              "Certainty": 0.17536722247799238,
+              "Effort": 0.8338294757737054,
+              "Pleasantness": 0.1635697078373697,
+              "Responsibility/Control": 0.3156619957751698,
+              "Situational Control": 0.7011304398377737
+            },
+            "profile_mae": 0.07812181908499312
+          },
+          {
+            "emotion": "Guilt",
+            "n_true": 14,
+            "n_pred": 14,
+            "gold_profile": {
+              "Attention": 0.5405405163764954,
+              "Certainty": 0.7394958138465881,
+              "Effort": 0.34375,
+              "Pleasantness": 0.11587982624769211,
+              "Responsibility/Control": 1.0,
+              "Situational Control": 0.31753554940223694
+            },
+            "predicted_profile": {
+              "Attention": 0.6091894486120769,
+              "Certainty": 0.6402666398457119,
+              "Effort": 0.38027348050049375,
+              "Pleasantness": 0.12741490453481674,
+              "Responsibility/Control": 0.8827262350491115,
+              "Situational Control": 0.3861998873097556
+            },
+            "profile_mae": 0.06697912798041389
+          },
+          {
+            "emotion": "Joy",
+            "n_true": 15,
+            "n_pred": 16,
+            "gold_profile": {
+              "Attention": 1.0,
+              "Certainty": 1.0,
+              "Effort": 0.0,
+              "Pleasantness": 1.0,
+              "Responsibility/Control": 0.4577777683734894,
+              "Situational Control": 0.35545024275779724
+            },
+            "predicted_profile": {
+              "Attention": 0.8956036679446697,
+              "Certainty": 0.8951801136136055,
+              "Effort": 0.10094468714669347,
+              "Pleasantness": 0.9042823910713196,
+              "Responsibility/Control": 0.4374751951545477,
+              "Situational Control": 0.359959376975894
+            },
+            "profile_mae": 0.07178170365902285
+          },
+          {
+            "emotion": "Sadness",
+            "n_true": 15,
+            "n_pred": 13,
+            "gold_profile": {
+              "Attention": 0.6756756901741028,
+              "Certainty": 0.6134454011917114,
+              "Effort": 0.1979166716337204,
+              "Pleasantness": 0.0,
+              "Responsibility/Control": 0.25777778029441833,
+              "Situational Control": 1.0
+            },
+            "predicted_profile": {
+              "Attention": 0.6999030800966116,
+              "Certainty": 0.5943107261107519,
+              "Effort": 0.30882419875034917,
+              "Pleasantness": 0.1316019520163536,
+              "Responsibility/Control": 0.263166076861895,
+              "Situational Control": 0.8560677354152386
+            },
+            "profile_mae": 0.07253201754811481
+          },
+          {
+            "emotion": "Shame",
+            "n_true": 14,
+            "n_pred": 11,
+            "gold_profile": {
+              "Attention": 0.7657657861709595,
+              "Certainty": 0.43697479367256165,
+              "Effort": 0.4166666567325592,
+              "Pleasantness": 0.06008583679795265,
+              "Responsibility/Control": 1.0,
+              "Situational Control": 0.4218009412288666
+            },
+            "predicted_profile": {
+              "Attention": 0.6908183802257885,
+              "Certainty": 0.5096673938361082,
+              "Effort": 0.5021725513718345,
+              "Pleasantness": 0.12449319389733401,
+              "Responsibility/Control": 0.8157210512594744,
+              "Situational Control": 0.39139553904533386
+            },
+            "profile_mae": 0.08537293479523876
+          }
+        ],
+        "appraisal_mae_when_emotion_correct": 0.09020185189168434,
+        "appraisal_mae_when_emotion_incorrect": 0.22330634836624894
+      },
+      "bootstrap": {
+        "n_bootstrap": 1000,
+        "alpha": 0.05,
+        "intervals": {
+          "accuracy": {
+            "mean": 0.7598514851485149,
+            "low": 0.6732673267326733,
+            "high": 0.8415841584158416
+          },
+          "f1_macro": {
+            "mean": 0.7464972524365389,
+            "low": 0.6649268771618068,
+            "high": 0.831042021939304
+          },
+          "f1_weighted": {
+            "mean": 0.7559371770779779,
+            "low": 0.6728874209143452,
+            "high": 0.8408364185721708
+          },
+          "mae": {
+            "mean": 0.12198821592997305,
+            "low": 0.10766979272173034,
+            "high": 0.13746717597954222
+          },
+          "pearson_r": {
+            "mean": 0.8376704769355944,
+            "low": 0.779844211832634,
+            "high": 0.8883392973887688
+          }
+        }
+      }
+    }
+  },
+  "figures": [
+    "confusion_matrix_val.png",
+    "per_class_metrics_val.png",
+    "confidence_val.png",
+    "calibration_val.png",
+    "roc_val.png",
+    "appraisal_errors_val.png",
+    "appraisal_correlations_val.png",
+    "appraisal_scatter_val.png",
+    "appraisal_residuals_val.png",
+    "appraisal_distributions_val.png",
+    "appraisal_profiles_val.png",
+    "confusion_matrix_test.png",
+    "per_class_metrics_test.png",
+    "confidence_test.png",
+    "calibration_test.png",
+    "roc_test.png",
+    "appraisal_errors_test.png",
+    "appraisal_correlations_test.png",
+    "appraisal_scatter_test.png",
+    "appraisal_residuals_test.png",
+    "appraisal_distributions_test.png",
+    "appraisal_profiles_test.png",
+    "split_comparison.png"
+  ]
+}
